@@ -28,6 +28,10 @@ const app = express();
 
 app.disable("x-powered-by");
 
+app.get('/', (req, res) => 
+    res.status(200).send('Ruta raíz del backend de Bog-Boost. Para acceder a la documentación de la API, dirígete a /api-docs.')
+);
+
 app.use(cors({
     origin: "http://localhost:5173",
     credentials: true
