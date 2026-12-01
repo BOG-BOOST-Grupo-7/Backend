@@ -33,7 +33,10 @@ app.get('/', (req, res) =>
 );
 
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: [
+        "http://localhost:5173",
+        "https://bog-boost-bfh9bug4hme2aka5.spaincentral-01.azurewebsites.net"
+    ],
     credentials: true
 }));
 
