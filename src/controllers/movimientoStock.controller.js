@@ -1,6 +1,5 @@
 import supabase from "../services/supabase.js";
 
-
 export const listarMovimientos = async (req, res) => {
   try {
     const { id_negocio } = req.query;

@@ -167,14 +167,16 @@ export const login = async (req, res) => {
       });
     }
     
-    const isProd = process.env.NODE_ENV === 'production';
+    const token = data.session.access_token;
 
-    res.cookie('token', token, {
-        httpOnly: true,
-        secure: isProd,                    // true en Azure, false en local
-        sameSite: isProd ? 'none' : 'lax', // none en Azure, lax en local
-        maxAge: 60 * 60 * 1000,
-        path: '/'
+    const isProd = process.env.NODE_ENV === "production";
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
+      maxAge: 60 * 60 * 1000,
+      path: "/"
     });
 
     res.json({
