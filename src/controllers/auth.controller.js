@@ -224,10 +224,13 @@ export const me = async (req, res) => {
 
 export const logout = async (req, res) => {
   try {
+    const isProd = process.env.NODE_ENV === "production";
+
     res.clearCookie("token", {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax"
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
+      path: "/"
     });
 
     const { error } = await supabase.auth.signOut();
