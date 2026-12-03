@@ -75,7 +75,6 @@ export const obtenerPerfilPorId = async (req, res) => {
       .maybeSingle();
 
     if (error) return res.status(400).json(error);
-    
     if (!perfil) return res.status(404).json({ mensaje: "Perfil no encontrado" });
 
     // 2. Si el perfil tiene id_tipo_documento, buscamos sus datos en la otra tabla manualmente
